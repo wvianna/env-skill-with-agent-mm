@@ -1,0 +1,42 @@
+{
+  "run_id": "E1-cpu-n1024-g0-20261217-173654",
+  "scenario": "E1",
+  "timestamp": "2026-12-17T20:36:57.279921280Z",
+  "hostname": "bartolomeu-dias",
+  "backend": "cpu",
+  "gpus_requested": 0,
+  "gpus_visible": -1,
+  "gpu_info": "",
+  "n": 1024,
+  "blocks_grid": 4,
+  "block_size": 256,
+  "partitions": 4,
+  "threads": 4,
+  "seed": 42,
+  "reps": 7,
+  "warmup": 1,
+  "spark_version": "3.5.1",
+  "spark_master": "local[4]",
+  "java_version": "17.0.11",
+  "available_cpus": 16,
+  "flops": 2147483648,
+  "times_ns": {"spark_init": 561254432, "data_gen": 13603052, "warmup_job": 373570940, "total": 1551860738},
+  "repetitions": [
+    {"rep": 0, "job_ns": 82211919, "sum_compute_ns": 28828092, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 26.1213, "gflops_compute": 74.4927, "checksum_sum": 7074.44310, "checksum_sq": 119377729, "blocks_per_device": {}},
+    {"rep": 1, "job_ns": 37854160, "sum_compute_ns": 22266217, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 56.7305, "gflops_compute": 96.4458, "checksum_sum": 7074.44310, "checksum_sq": 119377729, "blocks_per_device": {}},
+    {"rep": 2, "job_ns": 39647992, "sum_compute_ns": 22009088, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 54.1637, "gflops_compute": 97.5726, "checksum_sum": 7074.44310, "checksum_sq": 119377729, "blocks_per_device": {}},
+    {"rep": 3, "job_ns": 38441372, "sum_compute_ns": 21751686, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 55.8639, "gflops_compute": 98.7272, "checksum_sum": 7074.44310, "checksum_sq": 119377729, "blocks_per_device": {}},
+    {"rep": 4, "job_ns": 38808849, "sum_compute_ns": 29644104, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 55.3349, "gflops_compute": 72.4422, "checksum_sum": 7074.44310, "checksum_sq": 119377729, "blocks_per_device": {}},
+    {"rep": 5, "job_ns": 34404997, "sum_compute_ns": 21944017, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 62.4178, "gflops_compute": 97.8619, "checksum_sum": 7074.44310, "checksum_sq": 119377729, "blocks_per_device": {}},
+    {"rep": 6, "job_ns": 37794070, "sum_compute_ns": 21849833, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 56.8207, "gflops_compute": 98.2838, "checksum_sum": 7074.44310, "checksum_sq": 119377729, "blocks_per_device": {}}
+  ],
+  "validation": {
+    "reference": "OpenBLAS full CPU (same driver)",
+    "max_abs": 0.00000000,
+    "max_rel": 0.00000000,
+    "frob_err": 0.00000000,
+    "frob_ref": 10926.0116,
+    "frob_rel": 0.00000000,
+    "validation_compute_ns": 21139517
+  }
+}

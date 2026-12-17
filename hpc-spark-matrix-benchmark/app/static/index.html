@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC Matrix Benchmark — Painel</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --fg:#e2e8f0; --muted:#94a3b8; --acc:#38bdf8; --ok:#22c55e; --err:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:20px 28px; border-bottom:1px solid #334155; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  h1 { margin:0; font-size:20px; }
+  main { padding:20px 28px; display:grid; gap:18px; grid-template-columns: 1fr; max-width:1300px; margin:auto; }
+  .grid { display:grid; gap:14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background:var(--card); border:1px solid #334155; border-radius:10px; padding:14px; }
+  .card h2 { margin:0 0 10px; font-size:15px; color:var(--acc); }
+  .kv { display:flex; justify-content:space-between; font-size:13px; padding:2px 0; border-bottom:1px dashed #334155; }
+  .kv span:first-child { color:var(--muted); }
+  label { display:block; font-size:12px; color:var(--muted); margin-top:8px; }
+  input, select, button { width:100%; padding:7px; margin-top:3px; border-radius:6px; border:1px solid #475569; background:#0f172a; color:var(--fg); }
+  button { background:var(--acc); color:#0f172a; font-weight:600; border:none; cursor:pointer; margin-top:12px; }
+  button:hover { opacity:.9; }
+  pre { background:#0b1220; padding:10px; border-radius:8px; overflow:auto; font-size:11px; max-height:240px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-bottom:1px solid #334155; text-align:left; padding:5px 6px; }
+  th { color:var(--muted); font-weight:500; }
+  .msg { font-size:13px; margin-top:8px; }
+  .msg.ok { color:var(--ok); } .msg.err { color:var(--err); }
+  svg { width:100%; height:auto; background:#0b1220; border-radius:8px; }
+  .muted { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HPC Matrix Benchmark — Apache Spark / OpenBLAS / CUDA</h1>
+  <span class="muted" id="clock"></span>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><h2>Estado do HPC / Slurm</h2><div id="partitions" class="muted"></div></div>
+    <div class="card"><h2>Nós</h2><div id="nodes"></div></div>
+    <div class="card"><h2>Fila GPU</h2><pre id="gpuQueue"></pre></div>
+    <div class="card"><h2>Ambiente</h2>
+      <div class="kv"><span>Spark</span><span id="sparkVer"></span></div>
+      <div class="kv"><span>Spack</span><span id="spackEnv"></span></div>
+      <div class="kv"><span>Resultados brutos</span><span id="resCount"></span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Configuração experimental</h2>
+      <label>Cenário</label>
+      <select id="scenario">
+        <option value="E1">E1 — bartolomeu-dias / OpenBLAS</option>
+        <option value="E2">E2 — vasco-da-gama / OpenBLAS</option>
+        <option value="E3">E3 — pedro-alvares-cabral / OpenBLAS</option>
+        <option value="E4">E4 — pedro-alvares-cabral / 1 GPU cuBLAS</option>
+        <option value="E5">E5 — pedro-alvares-cabral / 2 GPUs cuBLAS</option>
+      </select>
+      <label>Dimensões (separadas por espaço)</label>
+      <input id="dims" value="512 1024 2048 4096">
+      <label>Repetições</label><input id="reps" type="number" value="5" min="1" max="30">
+      <label>Aquecimento</label><input id="warmup" type="number" value="1" min="0" max="5">
+      <label>Grade de blocos (P × P)</label><input id="blocks" type="number" value="4" min="1" max="16">
+      <button id="submit">Submeter benchmark ao Slurm</button>
+      <div id="submitMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Resultados — GFLOPS por dimensão</h2>
+      <svg id="chartGflops" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid meet"></svg>
+      <p class="muted">Dados reais consolidados de results/raw. Se não houver dados, o gráfico fica vazio.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Histórico de execuções</h2>
+    <div style="overflow:auto; max-height:320px">
+      <table id="historyTable">
+        <thead><tr><th>Run</th><th>Cenário</th><th>N</th><th>Nó</th><th>Backend</th><th>GPUs</th><th>T (s)</th><th>GFLOPS</th><th>Reps</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted">Exportação: <a href="/api/results" download="consolidated.json">JSON consolidado</a> · CSV em results/consolidated/summary.csv</p>
+  </div>
+
+  <div class="card">
+    <h2>Monitoramento (log do job)</h2>
+    <label>Job ID Slurm</label>
+    <div style="display:flex; gap:8px"><input id="jobId" placeholder="ex.: 27985"><button style="max-width:160px" id="loadLog">Consultar log</button></div>
+    <pre id="jobLog">Informe um job id para visualizar o log de saída.</pre>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+async function loadStatus() {
+  const s = await fetch('/api/status').then(r => r.json());
+  $('partitions').innerHTML = s.partition.map(l => `<div>${esc(l)}</div>`).join('');
+  $('gpuQueue').textContent = s.gpu_queue.join('\n');
+  $('nodes').innerHTML = Object.entries(s.nodes).map(([n, v]) =>
+    `<div class="kv"><span>${esc(n)}</span><span>${esc(v.state)} · ${v.cpus ?? '?'} CPUs · ${esc(v.gpu)}</span></div>`).join('');
+  $('sparkVer').textContent = s.spark_version;
+  $('spackEnv').textContent = s.spack_env;
+  $('resCount').textContent = s.results_available;
+}
+
+async function loadHistory() {
+  const rows = await fetch('/api/history').then(r => r.json());
+  const tbody = $('historyTable').querySelector('tbody');
+  tbody.innerHTML = rows.slice(-80).reverse().map(r =>
+    `<tr><td>${esc(r.run_id)}</td><td>${esc(r.scenario)}</td><td>${r.n}</td><td>${esc(r.host)}</td>
+     <td>${esc(r.backend)}</td><td>${r.gpus}</td><td>${r.job_median_s.toFixed(4)}</td>
+     <td>${r.gflops.toFixed(1)}</td><td>${r.reps}</td></tr>`).join('');
+  drawChart(rows);
+}
+
+function drawChart(rows) {
+  const svg = $('chartGflops');
+  const W = 700, H = 300, padL = 60, padB = 40, padT = 20, padR = 20;
+  const latest = {};
+  rows.forEach(r => {
+    const k = `${r.scenario}|${r.n}`;
+    if (!latest[k] || r.timestamp > latest[k].timestamp) latest[k] = r;
+  });
+  const scenarios = ['E1','E2','E3','E4','E5'];
+  const dims = [...new Set(Object.values(latest).map(r => r.n))].sort((a,b) => a-b);
+  const colors = {E1:'#38bdf8',E2:'#f59e0b',E3:'#22c55e',E4:'#ef4444',E5:'#a855f7'};
+  if (!dims.length) { svg.innerHTML = '<text x="20" y="150" fill="#94a3b8">sem dados</text>'; return; }
+  const maxV = Math.max(...Object.values(latest).map(r => r.gflops), 1);
+  const xw = (W - padL - padR) / dims.length, bw = xw / (scenarios.length + 1);
+  let bars = '', axis = '';
+  dims.forEach((d, di) => {
+    const x0 = padL + di * xw;
+    axis += `<text x="${x0 + xw/2}" y="${H - padB + 16}" fill="#94a3b8" font-size="12" text-anchor="middle">${d}</text>`;
+    scenarios.forEach((s, si) => {
+      const r = latest[`${s}|${d}`];
+      if (!r) return;
+      const h = (r.gflops / maxV) * (H - padT - padB);
+      const x = x0 + si * bw + 2;
+      bars += `<rect x="${x}" y="${H - padB - h}" width="${bw - 3}" height="${h}" fill="${colors[s]}"><title>${s} N=${d}: ${r.gflops.toFixed(1)} GFLOPS</title></rect>`;
+    });
+  });
+  for (let i = 0; i <= 4; i++) {
+    const y = H - padB - (i/4) * (H - padT - padB);
+    axis += `<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" stroke="#334155" stroke-width="1"/>`;
+    axis += `<text x="${padL-8}" y="${y+4}" fill="#94a3b8" font-size="11" text-anchor="end">${(maxV*i/4).toFixed(0)}</text>`;
+  }
+  const legend = scenarios.map((s, i) => `<rect x="${padL + i*80}" y="4" width="12" height="12" fill="${colors[s]}"/><text x="${padL + i*80 + 16}" y="14" fill="#e2e8f0" font-size="11">${s}</text>`).join('');
+  svg.innerHTML = axis + bars + legend;
+}
+
+$('submit').onclick = async () => {
+  const cfg = {
+    scenario: $('scenario').value,
+    dims: $('dims').value.trim().split(/\s+/).map(Number),
+    reps: Number($('reps').value), warmup: Number($('warmup').value), blocks: Number($('blocks').value),
+  };
+  const msg = $('submitMsg');
+  msg.textContent = 'Submetendo...'; msg.className = 'msg';
+  try {
+    const res = await fetch('/api/submit', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(cfg) }).then(r => r.json());
+    if (res.job_id) { msg.textContent = `Job submetido: ${res.job_id}`; msg.className = 'msg ok'; $('jobId').value = res.job_id; }
+    else { msg.textContent = res.error || 'erro desconhecido'; msg.className = 'msg err'; }
+  } catch (e) { msg.textContent = 'Erro: ' + e; msg.className = 'msg err'; }
+};
+
+$('loadLog').onclick = async () => {
+  const id = $('jobId').value.trim();
+  if (!/^\d+$/.test(id)) { $('jobLog').textContent = 'ID invalido'; return; }
+  const txt = await fetch('/api/logs/' + id).then(r => r.text());
+  $('jobLog').textContent = txt;
+};
+
+setInterval(() => $('clock').textContent = new Date().toLocaleString('pt-BR'), 1000);
+loadStatus(); loadHistory();
+setInterval(loadStatus, 15000);
+setInterval(loadHistory, 30000);
+</script>
+</body>
+</html>

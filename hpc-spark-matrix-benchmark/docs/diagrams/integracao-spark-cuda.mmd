@@ -1,0 +1,8 @@
+flowchart LR
+    T[Tarefa Spark<br/>JVM] -->|JNI| N[libmatrixbench.so<br/>C++]
+    N --> A[cudaMalloc]
+    A --> H[cudaMemcpyAsync H2D]
+    H --> K[cublasSgemm]
+    K --> S[cudaEventSynchronize]
+    S --> D[cudaMemcpyAsync D2H]
+    D --> R[Retornar bloco C<br/>ao Spark]

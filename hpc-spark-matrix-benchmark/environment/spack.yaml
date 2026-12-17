@@ -1,0 +1,18 @@
+# Base reproduzida do ambiente existente `hpc-ia` (não reinstalado nesta execução).
+# CUDA é externo e somente leitura; Spark 3.5.1 foi obtido como distribuição binária.
+spack:
+  specs:
+  - cmake@3.27.9
+  - ninja@1.11.1
+  - openblas@0.3.26 threads=openmp
+  - openjdk@17.0.11_9
+  - cuda@12.4.1
+  view: true
+  concretizer:
+    unify: true
+  packages:
+    cuda:
+      externals:
+      - spec: cuda@12.4.1
+        prefix: /opt/software/spack/opt/spack/linux-rocky8-zen/gcc-8.5.0/cuda-12.4.1-keiif6ssnp6ie2fldnbjbhuh2j55isb7
+      buildable: false

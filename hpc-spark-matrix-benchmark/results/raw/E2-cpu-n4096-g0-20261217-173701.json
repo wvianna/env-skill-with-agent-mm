@@ -1,0 +1,33 @@
+{
+  "run_id": "E2-cpu-n4096-g0-20261217-173701",
+  "scenario": "E2",
+  "timestamp": "2026-12-17T20:37:07.386962883Z",
+  "hostname": "vasco-da-gama",
+  "backend": "cpu",
+  "gpus_requested": 0,
+  "gpus_visible": -1,
+  "gpu_info": "",
+  "n": 4096,
+  "blocks_grid": 4,
+  "block_size": 1024,
+  "partitions": 4,
+  "threads": 4,
+  "seed": 42,
+  "reps": 7,
+  "warmup": 1,
+  "spark_version": "3.5.1",
+  "spark_master": "local[4]",
+  "java_version": "17.0.11",
+  "available_cpus": 16,
+  "flops": 137438953472,
+  "times_ns": {"spark_init": 528234789, "data_gen": 225926413, "warmup_job": 655963339, "total": 4584075618},
+  "repetitions": [
+    {"rep": 0, "job_ns": 398474775, "sum_compute_ns": 1337231728, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 344.9126, "gflops_compute": 102.7787, "checksum_sum": -45224.4582, "checksum_sq": 7.63371975e+09, "blocks_per_device": {}},
+    {"rep": 1, "job_ns": 394174008, "sum_compute_ns": 1346121626, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 348.6758, "gflops_compute": 102.1000, "checksum_sum": -45224.4582, "checksum_sq": 7.63371975e+09, "blocks_per_device": {}},
+    {"rep": 2, "job_ns": 395748177, "sum_compute_ns": 1324610590, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 347.2889, "gflops_compute": 103.7580, "checksum_sum": -45224.4582, "checksum_sq": 7.63371975e+09, "blocks_per_device": {}},
+    {"rep": 3, "job_ns": 394273819, "sum_compute_ns": 1360493638, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 348.5876, "gflops_compute": 101.0214, "checksum_sum": -45224.4582, "checksum_sq": 7.63371975e+09, "blocks_per_device": {}},
+    {"rep": 4, "job_ns": 375207573, "sum_compute_ns": 1325564837, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 366.3011, "gflops_compute": 103.6833, "checksum_sum": -45224.4582, "checksum_sq": 7.63371975e+09, "blocks_per_device": {}},
+    {"rep": 5, "job_ns": 400134665, "sum_compute_ns": 1359333106, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 343.4817, "gflops_compute": 101.1076, "checksum_sum": -45224.4582, "checksum_sq": 7.63371975e+09, "blocks_per_device": {}},
+    {"rep": 6, "job_ns": 380590292, "sum_compute_ns": 1331481386, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 361.1205, "gflops_compute": 103.2226, "checksum_sum": -45224.4582, "checksum_sq": 7.63371975e+09, "blocks_per_device": {}}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "run_id": "E4-gpu-n1024-g1-20261217-173748",
+  "scenario": "E4",
+  "timestamp": "2026-12-17T20:37:51.657753887Z",
+  "hostname": "pedro-alvares-cabral",
+  "backend": "gpu",
+  "gpus_requested": 1,
+  "gpus_visible": 1,
+  "gpu_info": "0:NVIDIA A2|15600910336",
+  "n": 1024,
+  "blocks_grid": 4,
+  "block_size": 256,
+  "partitions": 1,
+  "threads": 1,
+  "seed": 42,
+  "reps": 5,
+  "warmup": 1,
+  "spark_version": "3.5.1",
+  "spark_master": "local[1]",
+  "java_version": "17.0.11",
+  "available_cpus": 8,
+  "flops": 2147483648,
+  "times_ns": {"spark_init": 554122653, "data_gen": 9506768, "warmup_job": 546226679, "total": 1716000596},
+  "repetitions": [
+    {"rep": 0, "job_ns": 80735992, "sum_compute_ns": 5267264, "sum_h2d_ns": 3381728, "sum_kernel_ns": 1170528, "sum_d2h_ns": 715008, "gflops_job": 26.5988, "gflops_compute": 407.7038, "checksum_sum": 7074.43913, "checksum_sq": 119377729, "blocks_per_device": {"0":16}},
+    {"rep": 1, "job_ns": 57895377, "sum_compute_ns": 5287552, "sum_h2d_ns": 3370784, "sum_kernel_ns": 1190016, "sum_d2h_ns": 726752, "gflops_job": 37.0925, "gflops_compute": 406.1395, "checksum_sum": 7074.43913, "checksum_sq": 119377729, "blocks_per_device": {"0":16}},
+    {"rep": 2, "job_ns": 46390636, "sum_compute_ns": 5318816, "sum_h2d_ns": 3371936, "sum_kernel_ns": 1188448, "sum_d2h_ns": 758432, "gflops_job": 46.2913, "gflops_compute": 403.7522, "checksum_sum": 7074.43913, "checksum_sq": 119377729, "blocks_per_device": {"0":16}},
+    {"rep": 3, "job_ns": 42692313, "sum_compute_ns": 5242976, "sum_h2d_ns": 3332320, "sum_kernel_ns": 1195360, "sum_d2h_ns": 715296, "gflops_job": 50.3014, "gflops_compute": 409.5925, "checksum_sum": 7074.43913, "checksum_sq": 119377729, "blocks_per_device": {"0":16}},
+    {"rep": 4, "job_ns": 42778254, "sum_compute_ns": 5223808, "sum_h2d_ns": 3322528, "sum_kernel_ns": 1206560, "sum_d2h_ns": 694720, "gflops_job": 50.2004, "gflops_compute": 411.0954, "checksum_sum": 7074.43913, "checksum_sq": 119377729, "blocks_per_device": {"0":16}}
+  ],
+  "validation": {
+    "reference": "OpenBLAS full CPU (same driver)",
+    "max_abs": 2.86102295e-05,
+    "max_rel": 19.0000000,
+    "frob_err": 0.00332312847,
+    "frob_ref": 10926.0116,
+    "frob_rel": 3.04148357e-07,
+    "validation_compute_ns": 21046883
+  }
+}

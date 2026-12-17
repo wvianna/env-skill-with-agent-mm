@@ -1,0 +1,10 @@
+build/
+bin/
+lib/
+env/spark-3.5.1-bin-hadoop3/
+env/*.tgz
+results/raw/*.log
+results/raw/spark-logs/
+results/raw/dist-*.txt
+__pycache__/
+*.pyc

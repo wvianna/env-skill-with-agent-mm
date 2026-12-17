@@ -1,0 +1,17 @@
+flowchart TB
+    U[Usuario] --> FE[Interface web<br/>painel]
+    FE --> BE[Backend de controle<br/>configuracao e submissao]
+    BE --> SL[Slurm 23.11.8]
+    SL --> PC[Particao cpu]
+    SL --> PG[Particao gpu]
+    PC --> B1[bartolomeu-dias]
+    PC --> B2[vasco-da-gama]
+    PG --> B3[pedro-alvares-cabral]
+    B1 --> SPK[Apache Spark 3.5.1]
+    B2 --> SPK
+    B3 --> SPK
+    SPK --> CPU[Backend CPU<br/>C++ / OpenBLAS / OpenMP]
+    SPK --> GPU[Backend GPU<br/>C++ / CUDA / cuBLAS]
+    CPU --> NFS[(NFS /home)]
+    GPU --> NFS
+    BE --> NFS

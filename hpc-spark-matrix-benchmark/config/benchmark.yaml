@@ -1,0 +1,19 @@
+benchmark:
+  precision: fp32
+  seed: 42
+  dims: [512, 1024, 2048, 4096, 8192]
+  reps: 7
+  warmup: 1
+  blocks_grid: 4
+  cpu:
+    threads_per_task: 4
+    partitions: 4
+    native_threads: 16
+  gpu:
+    threads_per_task: 1
+    partitions_per_gpu: 1
+    blocks_grid: 4
+  tolerance:
+    frob_rel: 1.0e-5
+    max_abs: 1.0e-2
+  memory_estimate_fp32_bytes: 4 * n^2 * 3

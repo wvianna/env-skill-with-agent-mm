@@ -1,0 +1,1 @@
+{"backend":"cpu","n":512,"threads":16,"device":0,"seed":42,"data_s":0.000852,"compute_ns":[11721251,11724566,11850828,5789498,592058],"requests":[],"flops":268435456,"validate":{"max_abs":1.9666853e-05,"max_rel":0.348156368,"frob_err":0.0011187553,"frob_ref":3870.69683,"frob_rel":2.89032014e-07}}

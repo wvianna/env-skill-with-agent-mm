@@ -1,0 +1,8 @@
+# Matriz experimental. Cenários E1-E5 são os principais; E6 é complementar.
+scenarios:
+  E1: {node: bartolomeu-dias, partition: cpu, backend: cpu, gpus: 0, cpus: 16}
+  E2: {node: vasco-da-gama, partition: cpu, backend: cpu, gpus: 0, cpus: 16}
+  E3: {node: pedro-alvares-cabral, partition: gpu, backend: cpu, gpus: 0, cpus: 16}
+  E4: {node: pedro-alvares-cabral, partition: gpu, backend: gpu, gpus: 1, cpus: 8}
+  E5: {node: pedro-alvares-cabral, partition: gpu, backend: gpu, gpus: 2, cpus: 8}
+  E6: {nodes: [bartolomeu-dias, vasco-da-gama], partition: cpu, backend: cpu, gpus: 0, cpus_per_node: 8, complementary: true}

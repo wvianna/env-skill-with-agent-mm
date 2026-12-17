@@ -1,0 +1,29 @@
+{
+  "run_id": "E6-dist-cpu-n2048-20261217-174217",
+  "scenario": "E6",
+  "timestamp": "2026-12-17T20:42:21.661561061Z",
+  "hostname": "bartolomeu-dias",
+  "backend": "cpu",
+  "gpus_requested": 0,
+  "gpus_visible": -1,
+  "gpu_info": "",
+  "n": 2048,
+  "blocks_grid": 4,
+  "block_size": 512,
+  "partitions": 16,
+  "threads": 1,
+  "seed": 42,
+  "reps": 3,
+  "warmup": 1,
+  "spark_version": "3.5.1",
+  "spark_master": "spark://bartolomeu-dias:7077",
+  "java_version": "17.0.11",
+  "available_cpus": 8,
+  "flops": 17179869184,
+  "times_ns": {"spark_init": 624236917, "data_gen": 49310797, "warmup_job": 1803071680, "total": 3041927781},
+  "repetitions": [
+    {"rep": 0, "job_ns": 84024762, "sum_compute_ns": 309021436, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 204.4620, "gflops_compute": 55.5944, "checksum_sum": -23165.3214, "checksum_sq": 954789780, "blocks_per_device": {}},
+    {"rep": 1, "job_ns": 76588511, "sum_compute_ns": 299514001, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 224.3139, "gflops_compute": 57.3592, "checksum_sum": -23165.3214, "checksum_sq": 954789780, "blocks_per_device": {}},
+    {"rep": 2, "job_ns": 122266563, "sum_compute_ns": 249228075, "sum_h2d_ns": 0, "sum_kernel_ns": 0, "sum_d2h_ns": 0, "gflops_job": 140.5116, "gflops_compute": 68.9323, "checksum_sum": -23165.3214, "checksum_sq": 954789780, "blocks_per_device": {}}
+  ]
+}

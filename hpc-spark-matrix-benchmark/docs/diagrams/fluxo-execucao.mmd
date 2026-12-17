@@ -1,0 +1,10 @@
+flowchart LR
+    A[Configurar experimento] --> B[Validar recursos]
+    B --> C[Submeter ao Slurm]
+    C --> D[Iniciar Spark]
+    D --> E[Particionar matrizes]
+    E --> F[Executar blocos CPU/GPU]
+    F --> G[Consolidar resultados]
+    G --> H[Verificar correcao numerica]
+    H --> I[Coletar metricas]
+    I --> J[Gerar resultados]

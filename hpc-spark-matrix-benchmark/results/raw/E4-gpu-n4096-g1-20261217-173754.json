@@ -1,0 +1,31 @@
+{
+  "run_id": "E4-gpu-n4096-g1-20261217-173754",
+  "scenario": "E4",
+  "timestamp": "2026-12-17T20:37:58.452982336Z",
+  "hostname": "pedro-alvares-cabral",
+  "backend": "gpu",
+  "gpus_requested": 1,
+  "gpus_visible": 1,
+  "gpu_info": "0:NVIDIA A2|15600910336",
+  "n": 4096,
+  "blocks_grid": 4,
+  "block_size": 1024,
+  "partitions": 1,
+  "threads": 1,
+  "seed": 42,
+  "reps": 5,
+  "warmup": 1,
+  "spark_version": "3.5.1",
+  "spark_master": "local[1]",
+  "java_version": "17.0.11",
+  "available_cpus": 8,
+  "flops": 137438953472,
+  "times_ns": {"spark_init": 562287124, "data_gen": 231926030, "warmup_job": 649884199, "total": 2903058605},
+  "repetitions": [
+    {"rep": 0, "job_ns": 218009770, "sum_compute_ns": 95882720, "sum_h2d_ns": 42141408, "sum_kernel_ns": 47707264, "sum_d2h_ns": 6034048, "gflops_job": 630.4257, "gflops_compute": 1433.4069, "checksum_sum": -45224.4378, "checksum_sq": 7.63371975e+09, "blocks_per_device": {"0":16}},
+    {"rep": 1, "job_ns": 208304170, "sum_compute_ns": 95909952, "sum_h2d_ns": 42194176, "sum_kernel_ns": 47706400, "sum_d2h_ns": 6009376, "gflops_job": 659.7993, "gflops_compute": 1432.9999, "checksum_sum": -45224.4378, "checksum_sq": 7.63371975e+09, "blocks_per_device": {"0":16}},
+    {"rep": 2, "job_ns": 209917448, "sum_compute_ns": 95907200, "sum_h2d_ns": 42173376, "sum_kernel_ns": 47707296, "sum_d2h_ns": 6026528, "gflops_job": 654.7286, "gflops_compute": 1433.0410, "checksum_sum": -45224.4378, "checksum_sq": 7.63371975e+09, "blocks_per_device": {"0":16}},
+    {"rep": 3, "job_ns": 205278237, "sum_compute_ns": 95841120, "sum_h2d_ns": 42034784, "sum_kernel_ns": 47700448, "sum_d2h_ns": 6105888, "gflops_job": 669.5252, "gflops_compute": 1434.0291, "checksum_sum": -45224.4378, "checksum_sq": 7.63371975e+09, "blocks_per_device": {"0":16}},
+    {"rep": 4, "job_ns": 206539782, "sum_compute_ns": 95621632, "sum_h2d_ns": 41889344, "sum_kernel_ns": 47722816, "sum_d2h_ns": 6009472, "gflops_job": 665.4357, "gflops_compute": 1437.3207, "checksum_sum": -45224.4378, "checksum_sq": 7.63371975e+09, "blocks_per_device": {"0":16}}
+  ]
+}

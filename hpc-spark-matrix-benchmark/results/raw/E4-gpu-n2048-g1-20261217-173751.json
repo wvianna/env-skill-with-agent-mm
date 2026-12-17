@@ -1,0 +1,31 @@
+{
+  "run_id": "E4-gpu-n2048-g1-20261217-173751",
+  "scenario": "E4",
+  "timestamp": "2026-12-17T20:37:54.506554506Z",
+  "hostname": "pedro-alvares-cabral",
+  "backend": "gpu",
+  "gpus_requested": 1,
+  "gpus_visible": 1,
+  "gpu_info": "0:NVIDIA A2|15600910336",
+  "n": 2048,
+  "blocks_grid": 4,
+  "block_size": 512,
+  "partitions": 1,
+  "threads": 1,
+  "seed": 42,
+  "reps": 5,
+  "warmup": 1,
+  "spark_version": "3.5.1",
+  "spark_master": "local[1]",
+  "java_version": "17.0.11",
+  "available_cpus": 8,
+  "flops": 17179869184,
+  "times_ns": {"spark_init": 535331464, "data_gen": 49459574, "warmup_job": 535148166, "total": 1752891104},
+  "repetitions": [
+    {"rep": 0, "job_ns": 82911483, "sum_compute_ns": 20159008, "sum_h2d_ns": 11408128, "sum_kernel_ns": 6581824, "sum_d2h_ns": 2169056, "gflops_job": 207.2074, "gflops_compute": 852.2180, "checksum_sum": -23165.3443, "checksum_sq": 954789780, "blocks_per_device": {"0":16}},
+    {"rep": 1, "job_ns": 72186767, "sum_compute_ns": 20188320, "sum_h2d_ns": 11426752, "sum_kernel_ns": 6584192, "sum_d2h_ns": 2177376, "gflops_job": 237.9919, "gflops_compute": 850.9806, "checksum_sum": -23165.3443, "checksum_sq": 954789780, "blocks_per_device": {"0":16}},
+    {"rep": 2, "job_ns": 68536547, "sum_compute_ns": 20094911, "sum_h2d_ns": 11358976, "sum_kernel_ns": 6572160, "sum_d2h_ns": 2163775, "gflops_job": 250.6673, "gflops_compute": 854.9363, "checksum_sum": -23165.3443, "checksum_sq": 954789780, "blocks_per_device": {"0":16}},
+    {"rep": 3, "job_ns": 68878936, "sum_compute_ns": 20091039, "sum_h2d_ns": 11364896, "sum_kernel_ns": 6599264, "sum_d2h_ns": 2126879, "gflops_job": 249.4212, "gflops_compute": 855.1011, "checksum_sum": -23165.3443, "checksum_sq": 954789780, "blocks_per_device": {"0":16}},
+    {"rep": 4, "job_ns": 63619825, "sum_compute_ns": 20078208, "sum_h2d_ns": 11349472, "sum_kernel_ns": 6594816, "sum_d2h_ns": 2133920, "gflops_job": 270.0396, "gflops_compute": 855.6475, "checksum_sum": -23165.3443, "checksum_sq": 954789780, "blocks_per_device": {"0":16}}
+  ]
+}

@@ -1,0 +1,11 @@
+flowchart TB
+    G[Matrizes deterministicas<br/>xorshift, seed=42] --> B[Blocos 4x4]
+    B --> P1[Particao Spark 0]
+    B --> P2[Particao Spark 1]
+    P1 --> C1[CPU OpenBLAS ou GPU 0]
+    P2 --> C2[CPU OpenBLAS ou GPU 1]
+    C1 --> R[Blocos C + tempos]
+    C2 --> R
+    R --> V[Validacao numerica]
+    R --> M[Resultados JSON brutos]
+    M --> A[Consolidacao e figuras]

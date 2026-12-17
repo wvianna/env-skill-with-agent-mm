@@ -1,0 +1,1 @@
+{"backend":"gpu","n":2048,"threads":1,"device":0,"seed":42,"data_s":0.013674,"compute_ns":[9952704,9941248,9937696,9940480,9940384],"requests":[{"h2d_ns":2605888,"kernel_ns":5988544,"d2h_ns":1344864,"total_ns":9939296,"device":0}],"flops":17179869184}

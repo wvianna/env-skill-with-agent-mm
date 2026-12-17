@@ -1,0 +1,36 @@
+\section{Infraestrutura experimental}
+\label{sec:infraestrutura}
+
+O experimento foi conduzido em um cluster HPC gerenciado pelo Slurm 23.11.8,
+com acesso por um n\'o de login (\texttt{mgt1}) e tr\^es n\'os de processamento
+(Figura~\ref{fig:arquitetura}):
+
+\begin{itemize}
+  \item partição \texttt{cpu} (padr\~ao): \texttt{bartolomeu-dias} e
+        \texttt{vasco-da-gama}, destinados aos cen\'arios E1 e E2;
+  \item partição \texttt{gpu}: \texttt{pedro-alvares-cabral}, com
+        \texttt{gres/gpu:2}, destinado aos cen\'arios E3 (CPU do n\'o GPU), E4
+        (uma GPU) e E5 (duas GPUs).
+\end{itemize}
+
+Todos os n\'os possuem AMD EPYC 9124 (2 sockets $\times$ 16 n\'ucleos $\times$
+2 threads = 64 CPUs l\'ogicas), 257\,113 MB de RAM e Rocky Linux 8 (kernel
+4.18). As GPUs s\~ao NVIDIA A2 com 15\,356 MiB cada, driver 550.54.14, CUDA
+12.4.1 e cuBLAS 12.4.5.8 (instala\c{c}\~ao institucional somente leitura em
+\texttt{/opt/software}). O software foi fornecido pelo Spack 0.23.1: OpenBLAS
+0.3.26 (\texttt{threads=openmp}), CMake 3.27.9 e Ninja 1.11.1. O Apache Spark
+3.5.1 (\texttt{bin-hadoop3}) foi obtido como distribui\c{c}\~ao bin\'aria
+oficial e o OpenJDK 17.0.11\_9 da \'arvore Spack; ambos residem em
+\texttt{/home} (NFS4), vis\'ivel aos n\'os de processamento. O n\'o GPU n\~ao
+possui acesso \`a Internet, o que motiva a prepara\c{c}\~ao offline dos
+artefatos no n\'o de login.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/arquitetura}
+  \caption{Arquitetura da solu\c{c}\~ao proposta: interface web, submiss\~ao via
+  Slurm, parti\c{c}\~oes \texttt{cpu}/\texttt{gpu}, orquestra\c{c}\~ao com Apache
+  Spark e backends OpenBLAS (CPU) e CUDA/cuBLAS (GPU) com dados e resultados em
+  NFS. Fonte: elaborada pelos autores.}
+  \label{fig:arquitetura}
+\end{figure}

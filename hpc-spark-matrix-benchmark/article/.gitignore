@@ -1,0 +1,17 @@
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+build/
+
+# O PDF final do artigo é versionado de propósito
+!artigo-cientifico.pdf

@@ -1,0 +1,58 @@
+\section{Discuss\~ao}
+\label{sec:discussao}
+
+\subsection{CPU versus GPU e limiar de vantagem}
+Os dados mostram um limiar claro de dimens\~ao: para $N \le 1024$, a GPU foi
+mais lenta que a melhor CPU no tempo total do job (speedup 0,74 e 0,83), pois os
+blocos s\~ao pequenos e os custos fixos de transfer\^encia e inicializa\c{c}\~ao
+n\~ao s\~ao amortizados. A partir de $N = 2048$ o ganho aparece e cresce com $N$,
+chegando a 3,83 vezes em $N = 8192$. Esse comportamento \'e consistente com a
+literatura sobre computa\c{c}\~ao heterog\^enea: o n\'ucleo denso da GPU domina
+progressivamente \`a medida que o problema cresce, reduzindo o peso relativo
+dos custos fixos.
+
+\subsection{Transfer\^encias e estrutura de dados}
+A estrat\'egia de particionar $C$ em blocos faz com que cada tarefa copie sua
+faixa de $A$ e sua faixa de $B$ para a GPU. Em $N = 8192$, H2D (0,165 s) foi
+praticamente a metade do tempo de kernel (0,378 s). Duas alternativas podem
+reduzir esse custo em trabalhos futuros: (i) manter $A$ e $B$ residentes na
+mem\'oria do dispositivo entre repeti\c{c}\~oes, e (ii) usar m\'ultiplos streams
+para sobrepor transfer\^encia e c\'alculo. O custo D2H foi pequeno
+(0,022 s em $N = 8192$), pois apenas $C$ retorna ao host.
+
+\subsection{Custo do Spark}
+A inicializa\c{c}\~ao do Spark (0,51--0,80 s) foi maior que o tempo de
+multiplica\c{c}\~ao para todos os cen\'arios com $N \le 1024$, e o Spark
+reduziu o desempenho efetivo em rela\c{c}\~ao \`a execu\c{c}\~ao nativa CPU em
+todos os $N$ (por exemplo, 328 versus cerca de 850 GFLOPS em $N = 8192$). Isso
+n\~ao significa que o Spark seja in\'util para esta opera\c{c}\~ao: ele permite
+particionamento transparente, consolida\c{c}\~ao e integra\c{c}\~ao com dados
+distribu\'idos. O experimento complementar E6 (Spark standalone em dois n\'os
+CPU) obteve 377,5 GFLOPS em $N = 4096$, superando levemente o melhor cen\'ario
+local nessa dimens\~ao (360,7 GFLOPS em E3 e 348,6 GFLOPS em E2), mas com
+desempenho inferior em $N \le 2048$, refletindo o custo de coordena\c{c}\~ao do
+cluster.
+
+\subsection{O ganho das GPUs n\~ao \'e atribu\'ivel ao Spark}
+O speedup observado nas GPUs decorre do backend cuBLAS executado nas tarefas;
+o Spark atua apenas como orquestrador. A execu\c{c}\~ao nativa em GPU (sem Spark)
+alcan\c{c}ou 2410 GFLOPS em $N = 8192$ e 583,9 GFLOPS em $N = 512$, valores
+superiores aos do Spark na mesma dimens\~ao, confirmando que o custo de
+orquestra\c{c}\~ao reduz o desempenho percebido. A an\'alise separa, portanto,
+ganho computacional (cuBLAS), custo de transfer\^encia (0,19 s totais em
+$N = 8192$) e custo de orquestra\c{c}\~ao (job Spark ~0,875 s contra kernel
+~0,378 s).
+
+\subsection{Gargalos identificados}
+\begin{itemize}
+  \item \textbf{Dimens\~oes pequenas:} inicializa\c{c}\~ao do Spark e agendamento
+        de tarefas, que n\~ao escalam para baixo.
+  \item \textbf{Dimens\~oes grandes (GPU):} replicação dos blocos de $A$ e $B$
+        em H2D e o pr\'oprio kernel cuBLAS.
+  \item \textbf{Cen\'arios CPU:} diferen\c{c}a entre Spark (blocos $4\times4$,
+        4 partições de 4 threads) e execu\c{c}\~ao nativa (16 threads), causada
+        por sobrecarga de tarefas e partições.
+  \item \textbf{Recursos compartilhados:} os n\'os estavam em estado MIXED, com
+        25\% dos CPUs alocados nos cen\'arios CPU, o que limita o desempenho
+        absoluto e introduz variabilidade.
+\end{itemize}

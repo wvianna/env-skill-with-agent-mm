@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Compara\c{c}\~ao entre uma GPU (E4) e duas GPUs (E5): speedup $S_2 = T_{E4}/T_{E5}$ e efici\^encia $E_2 = S_2/2$. Fonte: resultados reais.}
+\label{tab:2gpu}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$N$ & $T_{E4}$ (s) & $T_{E5}$ (s) & $S_2$ & $E_2$ & $S_2$ kernel \\
+\midrule
+\multicolumn{6}{l}{E5 (duas GPUs) pendente no momento da gera\c{c}\~ao: a segunda GPU permanecia alocada a outro usu\'ario.} \\
+\bottomrule
+\end{tabular}}
+\end{table}

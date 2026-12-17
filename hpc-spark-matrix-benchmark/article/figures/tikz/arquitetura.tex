@@ -1,0 +1,28 @@
+% Arquitetura da solucao. Alternativa TikZ do diagrama Mermaid arquitetura.mmd
+% (mmdc indisponivel no no de login).
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners, align=center, minimum height=7mm, minimum width=24mm},
+  arr/.style={->}, node distance=6mm and 8mm]
+\node[box] (usr) {Usu\'ario};
+\node[box, right=of usr] (web) {Interface web\\\texttt{app/server.py}};
+\node[box, right=of web] (sl) {Slurm 23.11.8\\submiss\~ao};
+\node[box, below=of sl] (cpu) {Parti\c{c}\~ao \texttt{cpu}};
+\node[box, left=of cpu] (gpu) {Parti\c{c}\~ao \texttt{gpu}};
+\node[box, below=of cpu] (n1) {bartolomeu-dias\\vasco-da-gama};
+\node[box, below=of gpu] (n3) {pedro-alvares-cabral\\2 $\times$ NVIDIA A2};
+\node[box, below=9mm of n1] (sp) {Apache Spark 3.5.1\\driver + executores};
+\node[box, left=of sp] (bcpu) {Backend CPU\\C++ / OpenBLAS};
+\node[box, left=of bcpu] (bgpu) {Backend GPU\\C++ / CUDA / cuBLAS};
+\node[box, below=8mm of bcpu, minimum width=30mm] (nfs) {NFS \texttt{/home}: dados e resultados};
+\draw[arr] (usr) -- (web);
+\draw[arr] (web) -- (sl);
+\draw[arr] (sl) -- (cpu);
+\draw[arr] (sl) -- (gpu);
+\draw[arr] (cpu) -- (n1);
+\draw[arr] (gpu) -- (n3);
+\draw[arr] (n1) -- (sp);
+\draw[arr] (sp) -- (bcpu);
+\draw[arr] (sp) -- (bgpu);
+\draw[arr] (bcpu) -- (nfs);
+\draw[arr] (bgpu) |- (nfs);
+\end{tikzpicture}

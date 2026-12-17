@@ -1,0 +1,55 @@
+\section{Fundamenta\c{c}\~ao te\'orica e revis\~ao da literatura}
+\label{sec:literatura}
+
+\subsection{Multiplica\c{c}\~ao densa de matrizes}
+Para $A, B \in \mathbb{R}^{N \times N}$, a matriz produto $C = A \times B$
+possui elementos
+\begin{equation}
+  c_{ij} = \sum_{k=0}^{N-1} a_{ik}\, b_{kj}, \qquad 0 \le i,j < N,
+  \label{eq:gemm}
+\end{equation}
+com complexidade $O(N^3)$ e aproximadamente $2N^3$ opera\c{c}\~oes de ponto
+flutuante~\cite{golub2013matrix}. O desempenho \'e expresso em GFLOPS por
+\begin{equation}
+  \mathrm{GFLOPS} = \frac{2N^3}{T \times 10^9},
+  \label{eq:gflops}
+\end{equation}
+em que $T$ \'e o tempo de execu\c{c}\~ao em segundos. Em precis\~ao simples
+(FP32), cada matriz quadrada ocupa $4N^2$ bytes, de modo que $A$, $B$ e $C$
+exigem cerca de $12N^2$ bytes.
+
+\subsection{BLAS, OpenBLAS e cuBLAS}
+A especifica\c{c}\~ao BLAS define rotinas b\'asicas de \'algebra linear que
+bibliotecas de alto desempenho implementam com bloqueio de cache, vetoriza\c{c}\~ao
+e paralelismo~\cite{dongarra1988extended,blackford2002updated}. A rotina
+\texttt{gemm} (multiplica\c{c}\~ao matriz-matriz) \'e o n\'ucleo deste estudo.
+OpenBLAS~\cite{openblas} fornece implementa\c{c}\~ao otimizada para CPU,
+control\'avel por n\'umero de threads. cuBLAS~\cite{nvidia2024cublas} prov\^e a
+opera\c{c}\~ao equivalente em GPU, por\'em exige que os operandos residam na
+mem\'oria do dispositivo: as transfer\^encias host$\to$device (H2D) e
+device$\to$host (D2H) devem ser contabilizadas explicitamente.
+
+\subsection{Apache Spark e processamento distribu\'ido}
+O Apache Spark~\cite{zaharia2010spark,zaharia2012resilient} organiza o
+processamento em RDDs (Resilient Distributed Datasets), com parti\c{c}\~oes
+processadas por tarefas em executores. O modelo favorece opera\c{c}\~oes em
+mem\'oria e toler\^ancia a falhas, mas imp\~oe custos de inicializa\c{c}\~ao do
+contexto, serializa\c{c}\~ao e agendamento de tarefas~\cite{spark351docs}.
+Neste trabalho, o Spark particiona a matriz resultado $C$ em blocos e distribui
+as multiplica\c{c}\~oes de bloco entre tarefas; n\~ao h\'a acelera\c{c}\~ao GPU
+impl\'icita no Spark --- a execu\c{c}\~ao em GPU requer integra\c{c}\~ao
+expl\'icita, aqui realizada por biblioteca nativa via JNI.
+
+\subsection{Computa\c{c}\~ao heterog\^enea e escalabilidade}
+Em sistemas heterog\^eneos, o ganho da GPU depende do tamanho do problema: para
+matrizes pequenas, custos fixos (inicializa\c{c}\~ao, transfer\^encias,
+agendamento) podem superar o ganho computacional; para matrizes grandes, o
+n\'ucleo denso da GPU tende a dominar. A escalabilidade \'e avaliada por
+\begin{equation}
+  S = \frac{T_{\mathrm{ref}}}{T}, \qquad E_2 = \frac{S_2}{2},
+  \label{eq:speedup}
+\end{equation}
+onde $T_{\mathrm{ref}}$ \'e o tempo de refer\^encia (melhor cen\'ario CPU na mesma
+dimens\~ao), $T$ \'e o tempo do cen\'ario avaliado e $S_2$ \'e o speedup de duas
+GPUs em rela\c{c}\~ao a uma GPU. A redu\c{c}\~ao percentual de tempo \'e
+$R = (T_{\mathrm{ref}} - T)/T_{\mathrm{ref}} \times 100$.

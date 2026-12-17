@@ -1,0 +1,88 @@
+\section{Materiais e m\'etodos}
+\label{sec:metodologia}
+
+\subsection{Dados e gera\c{c}\~ao determin\'istica}
+As matrizes $A, B \in \mathbb{R}^{N \times N}$ em FP32 foram geradas por um
+gerador xorshift32 determin\'istico, com valores uniformes em $[-1,1]$, seed 42
+para $A$ e seed $42 \cdot \text{0x9E3779B1} + 1$ para $B$. A mesma sequ\^encia
+\'e reproduzida em C++ e Java, o que permite comparar execu\c{c}\~oes nativas e
+Spark sobre os mesmos dados. Dimens\~oes avaliadas: $N \in \{512, 1024, 2048,
+4096, 8192\}$. A gera\c{c}\~ao foi cronometrada separadamente e n\~ao entra no
+tempo de multiplica\c{c}\~ao. Para $N = 8192$, cada matriz ocupa 256 MiB e as
+tr\^es matrizes ($A$, $B$, $C$) cerca de 768 MiB.
+
+\subsection{Particionamento e integra\c{c}\~ao Spark/CUDA}
+A matriz $C$ \'e particionada em uma grade $4 \times 4$ (16 blocos), conforme a
+Figura~\ref{fig:particionamento}: cada tarefa recebe uma faixa de linhas de $A$
+e uma faixa de colunas de $B$, calcula o bloco resultante e retorna seu
+checksum e tempos. A integra\c{c}\~ao com CUDA \'e expl\'icita, por meio de uma
+biblioteca nativa C++ (\texttt{libmatrixbench.so}) chamada das tarefas Spark
+via JNI (Figura~\ref{fig:sparkcuda}). O backend CPU utiliza
+\texttt{cblas\_sgemm}; o backend GPU utiliza \texttt{cublasSgemm} com
+aloca\c{c}\~ao no dispositivo, c\'opia H2D, kernel, sincroniza\c{c}\~ao e c\'opia
+D2H, medidos com eventos CUDA (\texttt{cudaEventElapsedTime}). A sele\c{c}\~ao
+da GPU por tarefa usa \texttt{cudaSetDevice(partitionId $\bmod$ ngpus)} com a
+visibilidade definida pelo Slurm (\texttt{CUDA\_VISIBLE\_DEVICES}), conforme a
+Figura~\ref{fig:duasgpus}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/integracao-spark-cuda}
+  \caption{Integra\c{c}\~ao Spark/CUDA: a tarefa Spark invoca a biblioteca
+  nativa via JNI; aloca\c{c}\~ao, transfer\^encia H2D, kernel cuBLAS,
+  sincroniza\c{c}\~ao e transfer\^encia D2H s\~ao explicitadas. Fonte: elaborada
+  pelos autores.}
+  \label{fig:sparkcuda}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/particionamento}
+  \caption{Particionamento da matriz $C$ em 16 blocos ($4 \times 4$); cada
+  tarefa combina a faixa de linhas de $A$ com a faixa de colunas de $B$.
+  Fonte: elaborada pelos autores.}
+  \label{fig:particionamento}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/duas-gpus}
+  \caption{Distribui\c{c}\~ao dos blocos entre duas GPUs (E5): cada partição
+  Spark fixa o dispositivo via \texttt{cudaSetDevice}; os resultados parciais
+  s\~ao consolidados e o n\'umero de blocos por dispositivo \'e registrado.
+  Fonte: elaborada pelos autores.}
+  \label{fig:duasgpus}
+\end{figure}
+
+\subsection{Cen\'arios experimentais}
+Foram definidos cinco cen\'arios principais: E1 (\texttt{bartolomeu-dias},
+OpenBLAS), E2 (\texttt{vasco-da-gama}, OpenBLAS), E3 (\texttt{pedro-alvares-cabral},
+OpenBLAS), E4 (uma GPU, cuBLAS) e E5 (duas GPUs, cuBLAS). Um cen\'ario
+complementar E6 executou o Spark em modo standalone distribu\'ido sobre os dois
+n\'os CPU (\texttt{bartolomeu-dias} e \texttt{vasco-da-gama}), com 8 CPUs por
+n\'o. Cada cen\'ario foi submetido por um job Slurm pr\'oprio, com 16 CPUs
+alocadas nos cen\'arios CPU e 8 CPUs mais \texttt{--gres=gpu:1} ou
+\texttt{--gres=gpu:2} nos cen\'arios GPU. O fluxo experimental est\'a na
+Figura~\ref{fig:fluxo}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fluxo-execucao}
+  \caption{Fluxo de execu\c{c}\~ao experimental, desde a configura\c{c}\~ao at\'e
+  a gera\c{c}\~ao de relat\'orios. Fonte: elaborada pelos autores.}
+  \label{fig:fluxo}
+\end{figure}
+
+\subsection{Tempos, m\'etricas e valida\c{c}\~ao num\'erica}
+Foram medidos separadamente: $T_{\mathrm{spark}}$ (cria\c{c}\~ao do contexto
+Spark), $T_{\mathrm{data}}$ (gera\c{c}\~ao das matrizes), $T_{\mathrm{job}}$
+(a\c{c}\~ao Spark que executa todos os blocos), $T_{\mathrm{H2D}}$,
+$T_{\mathrm{kernel}}$ e $T_{\mathrm{D2H}}$ (eventos CUDA acumulados por
+repeti\c{c}\~ao) e $T_{\mathrm{total}}$ (processo). Em cada configura\c{c}\~ao
+foram executadas 1 a 2 r\'eplicas de aquecimento (n\~ao contabilizadas) e 5 a 7
+repeti\c{c}\~oes medidas; as estat\'isticas reportadas s\~ao mediana e desvio
+padr\~ao amostral. Adotou-se o erro de Frobenius relativo,
+$\varepsilon_F = \|C - C_{\mathrm{ref}}\|_F / \|C_{\mathrm{ref}}\|_F$, com
+toler\^ancia $10^{-5}$, e erro absoluto m\'aximo $10^{-2}$; a refer\^encia para o
+teste nativo independente foi um la\c{c}o triplo em dupla precis\~ao, e para a
+valida\c{c}\~ao Spark a multiplica\c{c}\~ao completa em OpenBLAS.

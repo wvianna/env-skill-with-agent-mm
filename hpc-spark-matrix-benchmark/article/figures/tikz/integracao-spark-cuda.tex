@@ -1,0 +1,20 @@
+% Integracao Spark/CUDA via JNI. Alternativa TikZ de integracao-spark-cuda.mmd.
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners, align=center, minimum height=8mm, minimum width=21mm},
+  arr/.style={->}, node distance=5mm and 6mm]
+\node[box] (task) {Tarefa Spark\\(JVM)};
+\node[box, right=of task] (jni) {JNI\\(\texttt{libmatrixbench.so})};
+\node[box, right=of jni] (malloc) {\texttt{cudaMalloc}};
+\node[box, right=of malloc] (h2d) {\texttt{cudaMemcpyAsync}\\H2D};
+\node[box, below=8mm of h2d] (gemm) {\texttt{cublasSgemm}\\bloco $C$};
+\node[box, left=of gemm] (sync) {\texttt{cudaEvent}\\\texttt{Synchronize}};
+\node[box, left=of sync] (d2h) {\texttt{cudaMemcpyAsync}\\D2H};
+\node[box, left=of d2h] (ret) {Retorno do bloco\\ao Spark};
+\draw[arr] (task) -- (jni);
+\draw[arr] (jni) -- (malloc);
+\draw[arr] (malloc) -- (h2d);
+\draw[arr] (h2d) -- (gemm);
+\draw[arr] (gemm) -- (sync);
+\draw[arr] (sync) -- (d2h);
+\draw[arr] (d2h) -- (ret);
+\end{tikzpicture}

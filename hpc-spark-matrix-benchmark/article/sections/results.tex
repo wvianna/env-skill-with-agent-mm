@@ -1,0 +1,144 @@
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Tempo total e desempenho efetivo}
+A Tabela~\ref{tab:main} consolida os resultados dos cen\'arios executados
+(E1--E4 e E6) em todas as dimens\~oes. O desempenho efetivo \'e calculado pelo
+tempo total do job Spark (Equa\c{c}\~ao~\ref{eq:gflops}), que inclui o
+agendamento e a coleta de resultados.
+
+\input{tables/table_main}
+
+A Figura~\ref{fig:tempo} mostra o tempo total por cen\'ario em escala
+logar\'itmica e a Figura~\ref{fig:gflops} apresenta os GFLOPS por dimens\~ao. Em
+$N = 8192$, o cen\'ario E1 (\texttt{bartolomeu-dias}) alcan\c{c}ou 328,0 GFLOPS
+(3,352 s), E2 274,3 GFLOPS (4,009 s), E3 275,9 GFLOPS (3,985 s) e E4 1257,3
+GFLOPS (0,875 s). Para $N \le 1024$, os tempos de job foram inferiores a 0,09 s
+em todos os cen\'arios, enquanto a inicializa\c{c}\~ao do Spark consumiu entre
+0,51 e 0,80 s, dominando o tempo total da aplica\c{c}\~ao.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig01_tempo_total.png}
+  \caption{Tempo total do job Spark (mediana das repeti\c{c}\~oes) por cen\'ario
+  e dimens\~ao, em escala logar\'itmica. Fonte: dados experimentais reais
+  (\texttt{results/raw}).}
+  \label{fig:tempo}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig03_gflops.png}
+  \caption{Desempenho efetivo (GFLOPS no tempo total do job) por dimens\~ao e
+  cen\'ario. Fonte: dados experimentais reais.}
+  \label{fig:gflops}
+\end{figure}
+
+\subsection{Custos de transfer\^encia e processamento nas GPUs}
+A Tabela~\ref{tab:gpu} detalha, para E4, os tempos acumulados dos blocos com
+eventos CUDA. Em $N = 8192$, o kernel cuBLAS consumiu 0,378 s, a transfer\^encia
+H2D 0,165 s e a D2H 0,022 s; em $N = 4096$, 0,048 s, 0,042 s e 0,006 s,
+respectivamente. A parcela de H2D no tempo de tarefa cresce com a dimens\~ao
+porque os blocos de $A$ e $B$ s\~ao replicados a cada bloco de $C$. A
+Figura~\ref{fig:transferencia} compara transfer\^encia e kernel ao longo das
+dimens\~oes. O cen\'ario E5 n\~ao possui dados porque a segunda GPU permanecia
+alocada a outro usu\'ario no momento da coleta (Se\c{c}\~ao~\ref{sec:validity}).
+
+\input{tables/table_gpu}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig07_transferencia.png}
+  \caption{Transfer\^encias H2D e D2H versus tempo de kernel cuBLAS (soma dos
+  blocos) no cen\'ario E4. Fonte: dados experimentais reais.}
+  \label{fig:transferencia}
+\end{figure}
+
+\subsection{Speedup e escalabilidade}
+A Tabela~\ref{tab:speedup} apresenta o speedup em rela\c{c}\~ao ao melhor
+cen\'ario CPU na mesma dimens\~ao (Equa\c{c}\~ao~\ref{eq:speedup}). A GPU (E4)
+\'e mais lenta que a melhor CPU para $N \le 1024$ (speedup 0,74 e 0,83) e passa
+a ser vantajosa a partir de $N = 2048$ (1,10), atingindo 1,83 em $N = 4096$ e
+3,83 em $N = 8192$. A Figura~\ref{fig:speedup} e a
+Figura~\ref{fig:escalabilidade} ilustram o comportamento.
+
+\input{tables/table_speedup}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig04_speedup.png}
+  \caption{Speedup relativo ao melhor cen\'ario CPU para cada dimens\~ao.
+  Fonte: dados experimentais reais.}
+  \label{fig:speedup}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig09_escalabilidade.png}
+  \caption{Escalabilidade do tempo total do job com o tamanho da matriz
+  (escala log-log). Fonte: dados experimentais reais.}
+  \label{fig:escalabilidade}
+\end{figure}
+
+A execu\c{c}\~ao com duas GPUs (E5) n\~ao produziu dados experimentais nesta
+rodada; a Tabela~\ref{tab:2gpu} e as Figuras~\ref{fig:1v2} e~\ref{fig:efic}
+ficam explicitamente sem valores experimentais at\'e a conclus\~ao do job em
+fila.
+
+\input{tables/table_2gpu}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig05_gpu_1v2.png}
+  \caption{Cen\'ario E4 (uma GPU) versus E5 (duas GPUs), pendente de dados
+  experimentais. Fonte: estrutura gerada a partir dos resultados reais
+  dispon\'iveis.}
+  \label{fig:1v2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{fig06_eficiencia_2gpu.png}
+  \caption{Efici\^encia de duas GPUs ($E_2 = S_2/2$), pendente de dados
+  experimentais. Fonte: estrutura gerada a partir dos resultados reais
+  dispon\'iveis.}
+  \label{fig:efic}
+\end{figure}
+
+\subsection{Spark versus execu\c{c}\~ao nativa e custo de inicializa\c{c}\~ao}
+A Tabela~\ref{tab:native} compara o tempo Spark com a execu\c{c}\~ao nativa
+(OpenBLAS, 16 threads) nos mesmos n\'os CPU; a Figura~\ref{fig:nativo} e a
+Figura~\ref{fig:startup} destacam a diferen\c{c}a. Em $N = 8192$, a execu\c{c}\~ao
+nativa alcan\c{c}ou aproximadamente 850 GFLOPS em E1 e 795 GFLOPS em E2, contra
+328 e 274 GFLOPS do Spark, respectivamente. A inicializa\c{c}\~ao do contexto
+Spark variou entre 0,51 e 0,80 s por execu\c{c}\~ao.
+
+\input{tables/table_native}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig10_nativo_vs_spark.png}
+  \caption{Tempo de execu\c{c}\~ao nativa (OpenBLAS, 16 threads) versus Spark
+  nos n\'os CPU. Fonte: dados experimentais reais.}
+  \label{fig:nativo}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig08_startup.png}
+  \caption{Custo de inicializa\c{c}\~ao do Spark versus tempo do job de
+  multiplica\c{c}\~ao na maior dimens\~ao avaliada. Fonte: dados experimentais
+  reais.}
+  \label{fig:startup}
+\end{figure}
+
+\subsection{Valida\c{c}\~ao num\'erica}
+Na valida\c{c}\~ao nativa contra o la\c{c}o triplo em dupla precis\~ao, o erro
+de Frobenius relativo foi da ordem de $2{,}8 \times 10^{-7}$ para CPU e
+$2{,}1 \times 10^{-7}$ para GPU ($N = 512$), com erro absoluto m\'aximo de
+$2{,}0 \times 10^{-5}$. Na valida\c{c}\~ao Spark, os cen\'arios CPU
+reproduziram exatamente a refer\^encia OpenBLAS ($\varepsilon_F = 0$) e os
+cen\'arios GPU apresentaram $\varepsilon_F = 2{,}8 \times 10^{-7}$ ($N = 512$)
+e $3{,}0 \times 10^{-7}$ ($N = 1024$). O checksum quadrático de cada bloco foi
+id\^entico entre as repeti\c{c}\~oes em todas as 29 execu\c{c}\~oes verificadas,
+confirmando determinismo.

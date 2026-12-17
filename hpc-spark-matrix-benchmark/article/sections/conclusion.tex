@@ -1,0 +1,28 @@
+\section{Conclus\~ao}
+\label{sec:conclusao}
+
+Este trabalho implementou e avaliou uma aplica\c{c}\~ao de multiplica\c{c}\~ao
+densa de matrizes em ambiente HPC, combinando Apache Spark 3.5.1, OpenBLAS 0.3.26
+e CUDA/cuBLAS em GPUs NVIDIA A2. A integra\c{c}\~ao expl\'icita entre as tarefas
+Spark e o backend nativo foi realizada por JNI, com execu\c{c}\~ao
+\texttt{cblas\_sgemm} e \texttt{cublasSgemm} por bloco e medi\c{c}\~ao por
+eventos CUDA. Os resultados foram validados numericamente contra refer\^encia
+independente em dupla precis\~ao e contra a execu\c{c}\~ao completa em OpenBLAS,
+com erro de Frobenius relativo da ordem de $10^{-7}$ e determinismo confirmado.
+
+Os dados reais permitem concluir que: (i) para $N \le 1024$, o custo de
+inicializa\c{c}\~ao do Spark e das transfer\^encias supera o ganho
+computacional, e a GPU \'e mais lenta que a melhor CPU; (ii) a partir de
+$N = 2048$, a GPU torna-se vantajosa, alcan\c{c}ando speedup de 3,83 vezes em
+$N = 8192$ (1257,3 versus 328,0 GFLOPS); (iii) o custo H2D \'e relevante em
+dimens\~oes grandes, chegando a 0,165 s contra 0,378 s de kernel em
+$N = 8192$; (iv) o Spark adiciona sobrecarga em rela\c{c}\~ao \`a execu\c{c}\~ao
+nativa em todos os cen\'arios CPU; e (v) o experimento distribu\'ido em dois
+n\'os CPU (E6) obteve ganho discreto apenas em $N = 4096$.
+
+Quanto \`as perguntas do estudo, o ganho das GPUs \'e atribu\'ivel ao backend
+cuBLAS, e n\~ao ao Spark; o limiar de vantagem pr\'atica da GPU situa-se entre
+$N = 1024$ e $N = 2048$. A execu\c{c}\~ao com duas GPUs (E5) n\~ao p\^ode ser
+conclu\'ida nesta rodada por indisponibilidade da segunda GPU; portanto, n\~ao se
+afirma se a paraleliza\c{c}\~ao em duas GPUs traz benef\'icio, apenas se
+documenta a metodologia e o mecanismo de distribui\c{c}\~ao implementado.

@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+% Fontes T1/cmr ausentes no TeX Live local (ecrm1095); mantido OT1 com lmodern.
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows,shapes.geometric,fit}
+
+\title{Avalia\c{c}\~ao de Desempenho da Multiplica\c{c}\~ao Densa de Matrizes em Ambiente HPC utilizando Apache Spark, OpenBLAS e GPUs NVIDIA A2\\[4pt]
+\large Performance Evaluation of Dense Matrix Multiplication in an HPC Environment using Apache Spark, OpenBLAS and NVIDIA A2 GPUs}
+\author{Equipe do projeto \texttt{hpc-spark-matrix-benchmark}\\
+\small Cluster HPC institucional (Slurm/Spack)}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+
+\input{sections/introduction}
+\input{sections/literature}
+\input{sections/infrastructure}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/validity}
+\input{sections/conclusion}
+\input{sections/future}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

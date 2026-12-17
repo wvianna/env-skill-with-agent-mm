@@ -1,0 +1,45 @@
+\begin{abstract}
+\noindent
+Este trabalho avalia o desempenho da multiplica\c{c}\~ao densa de matrizes em
+precis\~ao simples ($C = A \times B$, $2N^3$ opera\c{c}\~oes de ponto
+flutuante) em um cluster HPC gerenciado pelo Slurm, combinando Apache Spark
+3.5.1, OpenBLAS 0.3.26 e CUDA 12.4.1/cuBLAS em GPUs NVIDIA A2. Foram comparados
+cinco cen\'arios principais --- dois n\'os CPU, a CPU do n\'o GPU e o n\'o GPU
+com uma e duas GPUs ---, al\'em de execu\c{c}\~oes nativas de refer\^encia e de
+um cen\'ario complementar com Spark distribu\'ido em dois n\'os CPU. As
+matrizes foram geradas de forma determin\'istica (seed 42), particionadas em
+blocos $4 \times 4$ e validadas numericamente contra uma implementa\c{c}\~ao
+independente em dupla precis\~ao e contra a execu\c{c}\~ao completa em OpenBLAS,
+com erro de Frobenius relativo da ordem de $10^{-7}$. Em $N = 8192$, a execu\c{c}\~ao
+com uma GPU obteve 1257,3 GFLOPS no tempo total do job Spark, contra
+328,0 GFLOPS do melhor cen\'ario CPU (E1, \texttt{bartolomeu-dias}), um speedup
+de aproximadamente 3,8 vezes. O custo de inicializa\c{c}\~ao do Spark
+(0,5 a 0,7 s) dominou as dimens\~oes menores ($N \le 1024$), enquanto as
+transfer\^encias Host-to-Device responderam por uma parcela relevante do tempo
+de tarefa nas GPUs (por exemplo, 0,165 s de H2D contra 0,378 s de kernel em
+$N = 8192$). A execu\c{c}\~ao com duas GPUs (E5) permaneceu pendente no momento
+desta an\'alise porque a segunda GPU estava alocada a outro usu\'ario; os
+dados e a metodologia para repeti\c{c}\~ao est\~ao dispon\'iveis.
+
+\medskip
+\noindent\textbf{Palavras-chave:} Computa\c{c}\~ao de Alto Desempenho; Apache
+Spark; CUDA; Multiplica\c{c}\~ao de Matrizes; Computa\c{c}\~ao Paralela; GPU;
+Escalabilidade.
+\end{abstract}
+
+\noindent\textbf{Abstract ---} This work evaluates dense single-precision matrix
+multiplication ($C = A \times B$, $2N^3$ floating-point operations) on a
+Slurm-managed HPC cluster using Apache Spark 3.5.1, OpenBLAS 0.3.26 and CUDA
+12.4.1/cuBLAS on NVIDIA A2 GPUs. Five main scenarios were compared: two CPU
+nodes, the GPU node CPU-only, and the GPU node with one and two GPUs, besides
+native reference runs and a complementary distributed Spark run across two CPU
+nodes. Matrices were generated deterministically (seed 42), partitioned into
+$4 \times 4$ blocks and numerically validated against an independent
+double-precision implementation and the full OpenBLAS product, with relative
+Frobenius error around $10^{-7}$. At $N = 8192$, the single-GPU job reached
+1257.3 GFLOPS in Spark job wall time versus 328.0 GFLOPS for the best CPU
+scenario, a speedup of about 3.8 times. Spark startup (0.5--0.7 s) dominated
+small dimensions ($N \le 1024$), while Host-to-Device transfers accounted for a
+relevant share of GPU task time (0.165 s H2D versus 0.378 s kernel at
+$N = 8192$). Two-GPU execution (E5) remained pending because the second GPU was
+allocated to another user; data and methodology for reproduction are available.

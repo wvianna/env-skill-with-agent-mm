@@ -1,0 +1,17 @@
+\section{Trabalhos futuros}
+\label{sec:futuros}
+
+\begin{itemize}
+  \item Concluir o cen\'ario E5 (duas GPUs) em janela com as duas GPUs livres,
+        reportando $S_2$ e $E_2$ reais e o n\'umero de blocos por dispositivo.
+  \item Variar sistematicamente o tamanho dos blocos e o n\'umero de partições
+        Spark para caracterizar o \'optimo de cada cen\'ario.
+  \item Manter $A$ e $B$ residentes na mem\'oria GPU entre repeti\c{c}\~oes e
+        avaliar m\'ultiplos streams CUDA para sobrepor H2D e kernel.
+  \item Estender o backend para FP64 e para matrizes retangulares, verificando o
+        impacto no limiar de vantagem da GPU.
+  \item Executar o Spark em modo cluster com m\'ultiplos n\'os GPU e comparar
+        com a execu\c{c}\~ao nativa em GPU.
+  \item Repetir os experimentos em janelas exclusivas de cluster para reduzir a
+        variabilidade observada em n\'os compartilhados.
+\end{itemize}

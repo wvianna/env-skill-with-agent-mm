@@ -1,0 +1,8 @@
+flowchart TB
+    M[Matriz A e B] --> G16[16 blocos C = 4x4]
+    G16 --> P0[Particao 0<br/>8 blocos]
+    G16 --> P1[Particao 1<br/>8 blocos]
+    P0 --> GPU0[GPU 0<br/>cudaSetDevice 0<br/>cuBLAS]
+    P1 --> GPU1[GPU 1<br/>cudaSetDevice 1<br/>cuBLAS]
+    GPU0 --> OUT[Blocos C consolidados]
+    GPU1 --> OUT

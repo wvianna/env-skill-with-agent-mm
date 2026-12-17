@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Tempo de execu\c{c}\~ao Spark versus implementa\c{c}\~ao nativa (OpenBLAS, 16 threads) nos mesmos n\'os CPU. Fonte: resultados reais.}
+\label{tab:native}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$N$ & E1 Spark / nativo (s) & E2 Spark / nativo (s) & E3 Spark / nativo (s) \\
+\midrule
+512 & 0.0228 / 5.193e-04 & 0.0251 / 0.0117 & 0.0230 / 4.956e-04 \\
+1024 & 0.0384 / 0.0032 & 0.0401 / 0.0033 & 0.0391 / 0.0034 \\
+2048 & 0.0883 / 0.0275 & 0.0760 / 0.0269 & 0.0807 / 0.0221 \\
+4096 & 0.4658 / 0.1616 & 0.3943 / 0.1726 & 0.3811 / 0.1636 \\
+8192 & 3.3518 / 1.2850 & 4.0091 / 1.3821 & 3.9853 / 1.2975 \\
+\bottomrule
+\end{tabular}}
+\end{table}

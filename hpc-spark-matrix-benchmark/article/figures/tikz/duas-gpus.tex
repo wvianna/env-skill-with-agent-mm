@@ -1,0 +1,18 @@
+% Distribuicao dos blocos entre duas GPUs (E5). Alternativa TikZ de
+% fluxo-duas-gpus.mmd.
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners, align=center, minimum height=7mm, minimum width=27mm},
+  arr/.style={->}, node distance=7mm and 8mm]
+\node[box] (mat) {Matrizes $A$ e $B$ determin\'isticas\\(seed 42)};
+\node[box, below left=7mm and 0mm of mat] (p0) {Parti\c{c}\~ao Spark 0\\8 blocos};
+\node[box, below right=7mm and 0mm of mat] (p1) {Parti\c{c}\~ao Spark 1\\8 blocos};
+\node[box, below=of p0] (g0) {GPU 0\\\texttt{cudaSetDevice(0)}\\cuBLAS};
+\node[box, below=of p1] (g1) {GPU 1\\\texttt{cudaSetDevice(1)}\\cuBLAS};
+\node[box, below=8mm of g0, xshift=31mm] (out) {Blocos $C$ consolidados\\\texttt{blocks\_per\_device}};
+\draw[arr] (mat) -- (p0);
+\draw[arr] (mat) -- (p1);
+\draw[arr] (p0) -- (g0);
+\draw[arr] (p1) -- (g1);
+\draw[arr] (g0) -- (out);
+\draw[arr] (g1) -- (out);
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Custos de transfer\^encia e processamento nas GPUs (medianas das repeti\c{c}\~oes; tempos acumulados dos blocos com eventos CUDA). Fonte: resultados reais (\texttt{results/raw}).}
+\label{tab:gpu}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rllrrrrr@{}}
+\toprule
+$N$ & Cen. & H2D (s) & Kernel (s) & D2H (s) & Transf. (s) & GFLOPS kernel & GFLOPS job \\
+\midrule
+512 & E4 & 9.192e-04 & 3.707e-04 & 3.222e-04 & 0.0012 & 724.2 & 8.7 \\
+1024 & E4 & 0.0034 & 0.0012 & 7.153e-04 & 0.0041 & 1804.6 & 46.3 \\
+2048 & E4 & 0.0114 & 0.0066 & 0.0022 & 0.0135 & 2609.3 & 249.4 \\
+4096 & E4 & 0.0421 & 0.0477 & 0.0060 & 0.0482 & 2880.9 & 659.8 \\
+8192 & E4 & 0.1650 & 0.3783 & 0.0215 & 0.1864 & 2906.6 & 1257.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

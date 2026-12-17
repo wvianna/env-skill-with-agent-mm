@@ -65,7 +65,8 @@ Java usado pelo Spark: OpenJDK 17.0.11_9 em
 ## Documentação
 
 - [Relatório consolidado](docs/relatorio-consolidado.md) · [PDF](reports/pdf/relatorio-consolidado.pdf) · [HTML](reports/html/relatorio-consolidado.html)
-- [Artigo científico](docs/artigo-cientifico.md) · [PDF](reports/pdf/artigo-cientifico.pdf) · [HTML](reports/html/artigo-cientifico.html)
+- [Artigo científico (Markdown)](docs/artigo-cientifico.md) · [HTML](reports/html/artigo-cientifico.html) · [PDF](reports/pdf/artigo-cientifico.pdf)
+- [Artigo científico em LaTeX (skill artigo-cientifico-latex)](article/README.md) · [PDF final versionado no git](article/artigo-cientifico.pdf)
 - [Arquitetura](docs/arquitetura.md) · [Infraestrutura](docs/infraestrutura-hpc.md) · [Instalação offline](docs/instalacao-offline.md)
 - [Ambiente Spark](docs/ambiente-spark.md) · [Metodologia](docs/metodologia-experimental.md) · [Métricas](docs/metricas.md) · [Operação Slurm](docs/operacao-slurm.md) · [Resultados](docs/resultados.md)
 - [Testes](tests/RESULTS.md)

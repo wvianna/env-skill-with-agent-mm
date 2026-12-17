@@ -44,6 +44,7 @@ consolidado e artigo científico.
 - Visão geral e reprodução: [`hpc-spark-matrix-benchmark/README.md`](hpc-spark-matrix-benchmark/README.md)
 - Relatório consolidado: [`hpc-spark-matrix-benchmark/docs/relatorio-consolidado.md`](hpc-spark-matrix-benchmark/docs/relatorio-consolidado.md)
 - Artigo científico: [`hpc-spark-matrix-benchmark/docs/artigo-cientifico.md`](hpc-spark-matrix-benchmark/docs/artigo-cientifico.md)
+- Artigo científico em LaTeX (PDF final versionado): [`hpc-spark-matrix-benchmark/article/artigo-cientifico.pdf`](hpc-spark-matrix-benchmark/article/artigo-cientifico.pdf)
 - Resultados brutos: `hpc-spark-matrix-benchmark/results/raw/`
 - Figuras, HTML e PDF: `hpc-spark-matrix-benchmark/reports/`
 

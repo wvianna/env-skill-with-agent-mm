@@ -1,0 +1,29 @@
+\section{Amea\c{c}as \`a validade}
+\label{sec:validity}
+
+\begin{itemize}
+  \item \textbf{Concorr\^encia no cluster:} os n\'os estavam em estado MIXED,
+        compartilhados com jobs de outros usu\'arios. Foram alocadas 16 de 64
+        CPUs nos cen\'arios CPU e 8 CPUs nos cen\'arios GPU. A mediana das
+        repeti\c{c}\~oes reduz, mas n\~ao elimina, o efeito da disputa por
+        recursos; os valores absolutos devem ser lidos como limite inferior do
+        desempenho dedicado.
+  \item \textbf{Cen\'ario E5 (duas GPUs) pendente:} o job foi submetido, mas a
+        segunda GPU permaneceu alocada a outro usu\'ario durante a coleta. Por
+        isso, a efici\^encia de duas GPUs $E_2$ n\~ao \'e reportada com dados
+        reais. O protocolo, o c\'odigo de distribui\c{c}\~ao por dispositivo e o
+        job dependente que regenera os relat\'orios est\~ao prontos.
+  \item \textbf{Modo de execu\c{c}\~ao do Spark:} os cen\'arios principais usaram
+        Spark em modo local por n\'o; o modo distribu\'ido foi avaliado apenas no
+        experimento complementar E6, com 8 CPUs por n\'o.
+  \item \textbf{Configura\c{c}\~ao fixa:} o particionamento $4\times4$ e o n\'umero
+        de partições n\~ao foram variados sistematicamente; os resultados n\~ao
+        devem ser generalizados para outras configura\c{c}\~oes.
+  \item \textbf{Precis\~ao e opera\c{c}\~ao:} apenas FP32 e uma opera\c{c}\~ao
+        \texttt{gemm} com $M=N=K$ foram avaliadas; a extens\~ao para FP64 e
+        matrizes retangulares n\~ao foi testada.
+  \item \textbf{M\'etrica de erro:} o erro relativo por elemento \'e sens\'ivel a
+        valores pr\'oximos de zero; por isso adotou-se o erro de Frobenius
+        relativo como crit\'erio principal, complementado pelo erro absoluto
+        m\'aximo.
+\end{itemize}

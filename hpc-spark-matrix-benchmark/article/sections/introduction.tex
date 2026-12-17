@@ -1,0 +1,55 @@
+\section{Introdu\c{c}\~ao}
+\label{sec:introducao}
+
+A multiplica\c{c}\~ao de matrizes densas \'e uma das opera\c{c}\~oes centrais da
+computa\c{c}\~ao cient\'ifica, presente em simula\c{c}\~oes f\'isicas,
+\'algebra linear num\'erica e aprendizado de m\'aquina. Sua complexidade
+assint\'otica $O(N^3)$ e o volume de dados ($3N^2$ elementos para $A$, $B$ e $C$)
+fazem com que o desempenho pr\'atico dependa fortemente da combina\c{c}\~ao entre
+bibliotecas BLAS otimizadas~\cite{dongarra1988extended,blackford2002updated},
+aceleradores gr\'aficos e ambientes de processamento distribu\'ido.
+
+Bibliotecas como OpenBLAS~\cite{openblas} exploram instru\c{c}\~oes vetoriais e
+paralelismo por threads em CPU, enquanto CUDA e
+cuBLAS~\cite{nvidia2024cublas} deslocam o n\'ucleo computacional para GPUs,
+introduzindo novos custos: aloca\c{c}\~ao de mem\'oria no dispositivo,
+transfer\^encias entre host e dispositivo e sincroniza\c{c}\~ao expl\'icita.
+Em ambientes de alto desempenho, esse n\'ucleo costuma ser orquestrado por
+frameworks de processamento distribu\'ido como o Apache
+Spark~\cite{zaharia2010spark,zaharia2012resilient}, que adicionam uma camada de
+agendamento, parti\c{c}\~ao e coleta de dados.
+
+Surge assim uma lacuna pr\'atica: em um cluster real, compartilhado e com
+restri\c{c}\~oes de fila, quanto do tempo total decorre efetivamente da
+multiplica\c{c}\~ao e quanto decorre de inicializa\c{c}\~ao do Spark,
+transfer\^encias CPU/GPU e agendamento de tarefas? E a partir de qual dimens\~ao
+de matriz a GPU passa a compensar esses custos?
+
+Este artigo responde \`a quest\~ao por meio de uma avalia\c{c}\~ao experimental
+em um cluster Slurm com tr\^es n\'os (dois n\'os CPU e um n\'o com duas GPUs
+NVIDIA A2), usando Apache Spark como camada de orquestra\c{c}\~ao. As
+contribui\c{c}\~oes s\~ao:
+
+\begin{itemize}
+  \item uma implementa\c{c}\~ao integrada Spark/CUDA via JNI que executa
+        \texttt{cblas\_sgemm} e \texttt{cublasSgemm} por bloco matricial, com
+        medi\c{c}\~ao de tempos por eventos CUDA;
+  \item um protocolo experimental reprodut\'ivel com dados determin\'isticos,
+        aquecimento, repeti\c{c}\~oes e valida\c{c}\~ao num\'erica contra
+        refer\^encia independente;
+  \item a caracteriza\c{c}\~ao de cinco cen\'arios experimentais (E1 a E5) e de
+        um cen\'ario complementar distribu\'ido (E6), com an\'alise separada de
+        tempo de c\'alculo, transfer\^encia e inicializa\c{c}\~ao;
+  \item a identifica\c{c}\~ao de gargalos e do limiar de dimens\~ao em que a GPU
+        se torna vantajosa, fundamentada exclusivamente em dados reais coletados
+        no cluster.
+\end{itemize}
+
+O artigo est\'a organizado da seguinte forma: a Se\c{c}\~ao~\ref{sec:literatura}
+apresenta a fundamenta\c{c}\~ao te\'orica; a Se\c{c}\~ao~\ref{sec:infraestrutura}
+descreve a infraestrutura experimental; a Se\c{c}\~ao~\ref{sec:metodologia}
+detalha a metodologia; a Se\c{c}\~ao~\ref{sec:resultados} apresenta os
+resultados; a Se\c{c}\~ao~\ref{sec:discussao} discute-os; a
+Se\c{c}\~ao~\ref{sec:validity} trata das amea\c{c}as \`a validade; e as
+Se\c{c}\~oes~\ref{sec:conclusao} e~\ref{sec:futuros} trazem conclus\~oes e
+trabalhos futuros.

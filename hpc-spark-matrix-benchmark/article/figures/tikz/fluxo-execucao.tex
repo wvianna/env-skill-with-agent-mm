@@ -1,0 +1,20 @@
+% Fluxo de execucao experimental. Alternativa TikZ de fluxo-execucao.mmd.
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners, align=center, minimum height=7mm, minimum width=25mm},
+  arr/.style={->}, node distance=6mm and 4mm]
+\node[box] (a) {1. Configurar\\experimento};
+\node[box, right=of a] (b) {2. Validar\\recursos};
+\node[box, right=of b] (c) {3. Submeter ao\\Slurm};
+\node[box, right=of c] (d) {4. Iniciar Spark\\e gerar matrizes};
+\node[box, below=7mm of d] (e) {5. Particionar\\em blocos $4 \times 4$};
+\node[box, left=of e] (f) {6. Executar blocos\\CPU ou GPU};
+\node[box, left=of f] (g) {7. Consolidar\\e validar};
+\node[box, left=of g] (h) {8. Coletar m\'etricas\\e gerar relat\'orios};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\draw[arr] (c) -- (d);
+\draw[arr] (d) -- (e);
+\draw[arr] (e) -- (f);
+\draw[arr] (f) -- (g);
+\draw[arr] (g) -- (h);
+\end{tikzpicture}
